@@ -121,22 +121,6 @@ h1 {
     z-index: 100;
 }
 
-.navigation ul {
-    display: flex;
-    width: 340px;
-    justify-content: space-between;
-    padding: 0;
-    margin: 0;
-}
-
-.navigation ul li {
-    list-style: none;
-    position: relative;
-    width: 70px;
-    height: 70px;
-    z-index: 1;
-}
-
 .navigation ul li a {
     display: flex;
     justify-content: center;
@@ -176,7 +160,23 @@ h1 {
     transform: translateY(12px);
 }
 
-/* --- 動くインジケーター (バネのような動き) --- */
+/* --- 動くインジケーターの修正 --- */
+.navigation ul {
+    display: flex;
+    width: 100%; /* 全幅を使う */
+    justify-content: space-around; /* 均等配置 */
+    padding: 0;
+    margin: 0;
+}
+
+.navigation ul li {
+    list-style: none;
+    position: relative;
+    width: 70px; /* アイコンの幅 */
+    height: 70px;
+    z-index: 1;
+}
+
 .indicator {
     position: absolute;
     top: -50%;
@@ -184,13 +184,15 @@ h1 {
     height: 70px;
     background: var(--accent);
     border-radius: 50%;
-    border: 6px solid var(--bg-main); /* 背景色と合わせる */
-    /* cubic-bezier でバネ感を出す */
-    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 6px solid var(--bg-main);
+    transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    left: 0; /* 基準を左端に */
 }
 
-/* 各メニュー位置への移動 (4つに増えたので計算を調整) */
-.list:nth-child(1).active ~ .indicator { transform: translateX(calc(90px * 0 - 10px)); }
-.list:nth-child(2).active ~ .indicator { transform: translateX(calc(90px * 1 - 10px)); }
-.list:nth-child(3).active ~ .indicator { transform: translateX(calc(90px * 2 - 10px)); }
-.list:nth-child(4).active ~ .indicator { transform: translateX(calc(90px * 3 - 10px)); }
+/* 4つのメニューに合わせて移動量を調整 (liの幅に合わせて移動) */
+/* 親要素のulの中でliが均等に並んでいるため、nth-childごとに移動させます */
+.list:nth-child(1).active ~ .indicator { transform: translateX(calc(100% * 0 + 17px)); }
+.list:nth-child(2).active ~ .indicator { transform: translateX(calc(100% * 1 + 29px)); }
+.list:nth-child(3).active ~ .indicator { transform: translateX(calc(100% * 2 + 42px)); }
+.list:nth-child(4).active ~ .indicator { transform: translateX(calc(100% * 3 + 55px)); }
+/* ※微調整が必要な場合は +17px などの数値を変更してください */
